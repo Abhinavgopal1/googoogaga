@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#e8b9c9;
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+.card{
+  background:#f3f3f3;
+  width:650px;
+  height:420px;
+  border-radius:35px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding-top:40px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+  position:relative;
+  overflow:hidden;
+  transition:0.4s ease;
+}
+
+.cat{
+  font-size:60px;
+  animation:float 2.5s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+  100%{transform:translateY(0)}
+}
+
+h2{
+  margin-top:20px;
+  font-size:32px;
+}
+
+.playArea{
+  position:absolute;
+  bottom:50px;
+  width:90%;
+  height:140px;
+}
+
+button{
+  position:absolute;
+  border-radius:30px;
+  padding:14px 40px;
+  font-size:20px;
+  cursor:pointer;
+  user-select:none;
+  transition:transform .25s ease, background .25s ease, box-shadow .25s ease;
+}
+
+/* YES BUTTON */
+#yes{
+  background:#ff4d8d;
+  color:white;
+  left:120px;
+  top:50px;
+  border:none;
+  box-shadow:0 6px 15px rgba(255,77,141,0.4);
+}
+
+#yes:hover{
+  transform:scale(1.18);
+  background:#ff2e79;
+  box-shadow:0 10px 25px rgba(255,46,121,0.5);
+}
+
+#yes:active{
+  transform:scale(1.28);
+  background:#ff0066;
+}
+
+/* NO BUTTON */
+#no{
+  background:#dcdcdc;
+  left:380px;
+  top:50px;
+  border:2px solid black;
+  transition:left .35s cubic-bezier(.22,1,.36,1),
+             top .35s cubic-bezier(.22,1,.36,1),
+             transform .2s ease;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <div class="cat">🐱</div>
+  <h2>will you be my valentine?</h2>
+
+  <div class="playArea" id="playArea">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const area = document.getElementById("playArea");
+const card = document.getElementById("card");
+
+function moveNoAnimated(){
+  const btnW = noBtn.offsetWidth;
+  const btnH = noBtn.offsetHeight;
+
+  const maxX = area.clientWidth - btnW;
+  const maxY = area.clientHeight - btnH;
+
+  const randX = Math.random() * maxX;
+  const randY = Math.random() * maxY;
+
+  noBtn.style.left = randX + "px";
+  noBtn.style.top  = randY + "px";
+}
+
+/* PC hover */
+noBtn.addEventListener("mouseenter", moveNoAnimated);
+
+/* Mobile tap */
+noBtn.addEventListener("click", function(e){
+  e.preventDefault();
+  moveNoAnimated();
+});
+
+/* YES CLICK RESULT */
+yesBtn.addEventListener("click", ()=>{
+  card.innerHTML = `
+    <h1 style="margin-top:80px;font-size:40px;animation:pop .5s ease;">YAY! 🎉</h1>
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"
+         style="width:320px;border-radius:15px;margin-top:20px;animation:pop .6s ease;">
+    <style>
+      @keyframes pop{
+        0%{transform:scale(.7);opacity:0}
+        100%{transform:scale(1);opacity:1}
+      }
+    </style>
+  `;
+});
+</script>
+
+</body>
+</html>
